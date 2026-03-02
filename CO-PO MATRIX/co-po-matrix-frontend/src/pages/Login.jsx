@@ -1,57 +1,56 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/auth.css";
 import { useNavigate } from "react-router-dom";
+
 const Login = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const [userId, setUserId] = useState("");
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // 🔐 Later: validate credentials with backend
-    navigate("/dashboard"); // ✅ THIS is what redirects
+    const userData = {
+      name: userId
+    };
+
+    localStorage.setItem("user", JSON.stringify(userData));
+    navigate("/dashboard");
   };
-    
+
   return (
     <div className="auth-container">
-
       <div className="auth-header">
         <h1>📘 CO–PO Mapping System</h1>
         <p>Outcome Based Education Management Portal</p>
-
-        <div className="auth-badges">
-          <span>🔒 Secure Access</span>
-          <span>📊 CO–PO Analytics</span>
-        </div>
       </div>
-{/* 👤 */}
+
       <div className="auth-card">
-        <h2 className="text-center"> System Login</h2>
-        <p className="auth-desc text-center">
-          Enter your credentials
-        </p>
+        <h2 className="text-center">System Login</h2>
 
-        <label>User ID</label>
-        <input type="text" placeholder="Enter Faculty / Student ID" />
+        <form onSubmit={handleLogin}>
+          <label>User ID</label>
+          <input
+            type="text"
+            placeholder="Enter User ID"
+            value={userId}
+            onChange={(e) => setUserId(e.target.value)}
+            required
+          />
 
-        <label>Password</label>
-        <input type="password" placeholder="Enter Password" />
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter Password"
+            required
+          />
 
-        <label>Role</label>
-        <select>
-          <option>Faculty</option>
-          <option>HOD</option>
-          <option>Student</option>
-        </select>
-
-        <button className="auth-btn" onClick={() => navigate("/dashboard")}>
-          Login to Dashboard
-        </button>
-
-        <div className="auth-footer">
-          Don’t have an account? <a href="/signup">Create Account</a>
-        </div>
+          <button type="submit" className="auth-btn">
+            Login to Dashboard
+          </button>
+  
+          <p className="text-center mt-3">Don't have an account? <span className="text-primary" style={{ cursor: "pointer" }} onClick={() => alert("Contact admin to create an account!")}>Sign Up</span></p>
+        </form>
       </div>
-
     </div>
   );
 };

@@ -9,7 +9,8 @@ const COList = ({ setHistory, setSelectedCO }) => {
     { id: "CO2", text: "Apply problem-solving techniques" },
     { id: "CO3", text: "Analyze system requirements" },
     { id: "CO4", text: "Design efficient solutions" },
-    { id: "CO5", text: "Demonstrate ethical responsibility" }
+    { id: "CO5", text: "Demonstrate ethical responsibility" },
+{ id: "CO6", text: "Communicate effectively" }
   ];
 
   return (

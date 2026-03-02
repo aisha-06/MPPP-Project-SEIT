@@ -1,0 +1,32 @@
+.history-container {
+  max-width: 700px;
+  margin: auto;
+}
+
+.history-list {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 5px; /* avoid scrollbar overlap */
+}
+
+.history-item {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  background-color: #e9ecef;
+  transform: translateY(-2px);
+}
+
+.history-item p {
+  margin: 0;
+}
+
+.history-item small {
+  display: block;
+  margin-top: 5px;
+  color: #6c757d;
+}

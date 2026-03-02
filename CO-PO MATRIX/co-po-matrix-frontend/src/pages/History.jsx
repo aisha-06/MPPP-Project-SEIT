@@ -1,49 +1,102 @@
-import { useEffect } from "react";
-import Header from "../components/Header";
+// src/pages/History.jsx
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const History = () => {
+  const [history, setHistory] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Dummy history data (only if empty)
-    const existingHistory = JSON.parse(localStorage.getItem("history"));
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    const existingHistory =
+      JSON.parse(localStorage.getItem("matrixHistory")) || [];
 
-    if (!existingHistory || existingHistory.length === 0) {
-      const dummyHistory = [
-        "Logged in successfully",
-        "Viewed CO1 – Understand basic engineering concepts",
-        "Viewed CO2 – Apply problem-solving techniques",
-        "Updated CO–PO Matrix",
-        "Exported CO–PO Report (PDF)",
-        "Changed language to Hindi",
-        "Printed CO–PO Mapping Report"
-      ];
+    // ✅ Show only logged-in user's history
+    const userHistory = existingHistory.filter(
+      (item) => item.userId === currentUser?.id
+    );
 
-      localStorage.setItem("history", JSON.stringify(dummyHistory));
-    }
+    setHistory(userHistory);
   }, []);
 
-  const history = JSON.parse(localStorage.getItem("history")) || [];
+  const handleOpenMatrix = (item) => {
+    localStorage.setItem("selectedMatrix", JSON.stringify(item));
+    navigate("/dashboard", { replace: true });
+  };
+
+  const clearHistory = () => {
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    const existingHistory =
+      JSON.parse(localStorage.getItem("matrixHistory")) || [];
+
+    const updatedHistory = existingHistory.filter(
+      (item) => item.userId !== currentUser?.id
+    );
+
+    localStorage.setItem("matrixHistory", JSON.stringify(updatedHistory));
+    setHistory([]);
+  };
 
   return (
-    <>
-      <Header />
+    <div className="container mt-4">
+      <div className="border p-4 rounded shadow-sm bg-white">
 
-      <div className="container mt-4">
-        <h5 className="fw-semibold mb-3">User Activity History</h5>
+        {/* 🔥 Header Section */}
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h5 className="fw-semibold mb-0">Matrix History</h5>
+
+          <div>
+            <button
+              className="btn btn-sm btn-outline-secondary me-2"
+              onClick={() => navigate("/dashboard")}
+            >
+              ← Back to Dashboard
+            </button>
+
+            {history.length > 0 && (
+              <button
+                className="btn btn-sm btn-outline-danger"
+                onClick={clearHistory}
+              >
+                Clear All
+              </button>
+            )}
+          </div>
+        </div>
 
         {history.length === 0 ? (
-          <p className="text-muted">No activity recorded</p>
+          <div className="text-center text-muted py-4">
+            No history available
+          </div>
         ) : (
           <ul className="list-group">
             {history.map((item, index) => (
-              <li key={index} className="list-group-item">
-                {item}
+              <li
+                key={index}
+                className="list-group-item list-group-item-action"
+                style={{ cursor: "pointer" }}
+                onClick={() => handleOpenMatrix(item)}
+              >
+                <div className="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div className="fw-semibold">
+                      {item.subject}
+                    </div>
+                    <small className="text-muted">
+                      {item.branch} • Sem {item.semester}
+                    </small>
+                  </div>
+
+                  <small className="text-muted">
+                    {item.timestamp}
+                  </small>
+                </div>
               </li>
             ))}
           </ul>
         )}
       </div>
-    </>
+    </div>
   );
 };
 
