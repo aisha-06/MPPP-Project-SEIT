@@ -11,6 +11,7 @@ const Dashboard = () => {
   const [cos, setCos] = useState(Array.from({ length: 6 }, () => ""));
   const pos = Array.from({ length: 13 }, (_, i) => `PO${i + 1}`);
   const [selectedCO, setSelectedCO] = useState(null);
+  const [showMatrix, setShowMatrix] = useState(false);
 
   const currentUser = JSON.parse(localStorage.getItem("user"));
 
@@ -33,6 +34,10 @@ const Dashboard = () => {
       localStorage.removeItem("selectedMatrix");
     }
   }, []);
+
+  useEffect(() => {
+    setShowMatrix(false);
+  }, [branch, semester, subject, cos]);
 
   return (
     <>
@@ -132,14 +137,26 @@ const Dashboard = () => {
             )}
 
             {isCourseSelected && (
-              <Matrix
-                cos={cos}
-                pos={pos}
-                subject={subject}
-                branch={branch}
-                semester={semester}
-                currentUser={currentUser}
-              />
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary mb-3"
+                  onClick={() => setShowMatrix(true)}
+                >
+                  Generate Matrix
+                </button>
+
+                {showMatrix && (
+                  <Matrix
+                    cos={cos}
+                    pos={pos}
+                    subject={subject}
+                    branch={branch}
+                    semester={semester}
+                    currentUser={currentUser}
+                  />
+                )}
+              </>
             )}
           </div>
 
