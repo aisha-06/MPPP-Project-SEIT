@@ -1,0 +1,96 @@
+body {
+  background-color: #f0f4fb !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+}
+
+.soft-card {
+  background-color: #f7f6fb;
+  padding: 16px;
+  border-radius: 14px !important;
+  border: 1px solid rgba(35, 42, 59, 0.09);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  margin-bottom: 15px;
+}
+
+.btn-custom-gradient {
+  background: linear-gradient(135deg, #0f6d95, #138ab9) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 24px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+.btn-custom-gradient:hover {
+  opacity: 0.9;
+}
+
+
+.history-list {
+  list-style: none;
+  padding-left: 0;
+  font-size: 13px;
+}
+
+.history-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+
+/* CO button base */
+.co-btn {
+  width: 100%;
+  text-align: left;
+
+  background-color: #f7f8fd !important;
+  border: 1px solid rgba(35, 42, 59, 0.14);
+  border-radius: 14px;
+
+  /* spacing inside & between buttons */
+  padding: 12px 14px;
+  margin-bottom: 14px;   /* 👈 gap between buttons */
+
+  /* remove default button styles */
+  outline: none;
+  box-shadow: none;
+
+  transition: border 0.2s ease;
+}
+
+.card {
+  border-radius: 14px !important;
+}
+
+.history-item {
+  border-radius: 14px !important;
+}
+
+/* Hover — NO background change */
+.co-btn:hover {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 109, 149, 0.35);
+}
+
+/* Active CO */
+.co-btn-active {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 109, 149, 0.55);
+  box-shadow: 0 0 0 4px rgba(15, 109, 149, 0.12);
+}
+
+/* CO text */
+.co-text {
+  font-size: 12px;
+  color: #444;
+  margin-top: 4px;
+}
+
+
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .soft-card {
+    margin-bottom: 20px;
+  }
+}
