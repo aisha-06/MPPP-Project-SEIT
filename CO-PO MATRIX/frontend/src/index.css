@@ -11,10 +11,18 @@
   --border: rgba(17, 24, 39, 0.12);
   --input-bg: rgba(17, 24, 39, 0.04);
   --primary: #0f6d95;
+  --accent: #0f6d95;
+  --accent-hover: #138ab9;
   /* MatrixHub blue */
   --primary-2: #138ab9;
   --primary-3: #0a4f73;
   --shadow: 0 20px 60px rgba(3, 7, 18, 0.35);
+  --body-bg: #f8fafc;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: rgba(17, 24, 39, 0.12);
 }
 
 html,
@@ -26,8 +34,9 @@ body {
   margin: 0;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans",
     "Apple Color Emoji", "Segoe UI Emoji";
-  color: var(--text);
-  background: #f4f6fb;
+  color: var(--text-primary, #111827);
+  background: var(--bg-main, #f8fafc);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -153,7 +162,7 @@ a {
 
 .auth-card {
   width: min(520px, 100%);
-  background: var(--surface);
+  background: var(--bg-card, #ffffff);
   border-radius: 18px;
   box-shadow: var(--shadow);
   padding: 34px 34px 28px;
@@ -169,7 +178,7 @@ a {
 
 .auth-subtitle {
   margin: 0 0 22px;
-  color: var(--muted);
+  color: var(--text-secondary, #6b7280);
   font-size: 13px;
 }
 
@@ -191,7 +200,7 @@ a {
   height: 44px;
   padding: 0 14px 0 40px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color, rgba(17, 24, 39, 0.12));
   background: var(--input-bg);
   outline: none;
   font-size: 14px;
@@ -249,7 +258,7 @@ a {
   height: 46px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  background: linear-gradient(135deg, var(--accent, #0f6d95), var(--primary-2, #138ab9));
   color: white;
   font-weight: 800;
   font-size: 14px;
@@ -268,7 +277,7 @@ a {
 .auth-secondary {
   height: 46px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color, rgba(17, 24, 39, 0.12));
   background: white;
   color: rgba(17, 24, 39, 0.86);
   font-weight: 800;
@@ -349,7 +358,7 @@ a {
 .auth-strength[data-score="1"] span:nth-child(-n + 1),
 .auth-strength[data-score="2"] span:nth-child(-n + 2),
 .auth-strength[data-score="3"] span:nth-child(-n + 3) {
-  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  background: linear-gradient(90deg, var(--accent), #60a5fa);
 }
 
 .auth-error {
@@ -433,7 +442,7 @@ a {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  background: linear-gradient(135deg, var(--accent, #0f6d95), var(--primary-2, #138ab9));
   color: #fff;
   font-weight: 900;
   display: grid;
@@ -553,7 +562,7 @@ a {
   width: 100%;
   height: 44px;
   border: 0;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  background: linear-gradient(135deg, var(--accent, #0f6d95), var(--primary-2, #138ab9));
   color: #fff;
   font-weight: 900;
   cursor: pointer;
@@ -594,8 +603,8 @@ a {
 .app-grid-cards {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
 }
 
 .app-stat {
@@ -684,7 +693,7 @@ a {
 
 .app-progress>div {
   height: 100%;
-  background: linear-gradient(90deg, rgba(109, 40, 217, 0.95), rgba(59, 130, 246, 0.9));
+  background: linear-gradient(90deg, var(--accent, #0f6d95), var(--primary-2, #138ab9));
 }
 
 .app-kpi-ring {
@@ -1402,4 +1411,701 @@ a {
   object-fit: cover;
   border-radius: 22px;
   box-shadow: 0 20px 30px rgba(18, 22, 36, 0.26);
+}
+
+/* ───────────────────────── DARK THEME OVERRIDES ───────────────────────── */
+body.dark-theme {
+  --surface: #1e293b;
+  --muted: #94a3b8;
+  --text: #f8fafc;
+  --border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --body-bg: #0f172a;
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .app-sidebar,
+body.dark-theme .app-card,
+body.dark-theme .landing-card,
+body.dark-theme .app-stat,
+body.dark-theme .notif-card,
+body.dark-theme table.table,
+body.dark-theme .table>tbody>tr>td,
+body.dark-theme .table>thead>tr>th,
+body.dark-theme .table>thead>tr>td,
+body.dark-theme .modal-content {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .app-nav-item,
+body.dark-theme .app-icon-btn,
+body.dark-theme .app-topbar-actions .app-user-meta {
+  color: var(--text-primary) !important;
+  transition: color 0.3s ease;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .app-sidebar-logo-mark {
+  background: #2563eb;
+  color: #fff;
+}
+
+body.dark-theme .text-dark,
+body.dark-theme .fw-semibold,
+body.dark-theme .fw-bold {
+  color: var(--text-primary) !important;
+}
+
+/* Theme Helpers */
+html {
+  color-scheme: light;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea,
+a,
+.card,
+.app-card,
+.app-stat,
+.landing-card,
+.landing-flow-card,
+.about-card,
+.about-contact-card {
+  transition: all 0.2s ease;
+}
+
+.app-page-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(17, 24, 39, 0.55);
+}
+
+.app-empty-state,
+.app-loading {
+  padding: 24px;
+  text-align: center;
+  color: rgba(17, 24, 39, 0.6);
+  font-weight: 800;
+}
+
+.app-empty-state strong,
+.app-loading strong {
+  color: var(--text-primary);
+}
+
+.app-gradient-panel {
+  background: linear-gradient(135deg, rgba(15, 109, 149, 0.98), rgba(19, 138, 185, 0.92));
+  color: #fff;
+  border: 0;
+}
+
+.app-gradient-panel .app-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.app-gradient-panel .auth-secondary {
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.app-gradient-panel .auth-secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.app-notification {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 12px;
+  align-items: flex-start;
+}
+
+.app-notification.is-read {
+  background: rgba(17, 24, 39, 0.02);
+  border-color: rgba(17, 24, 39, 0.05);
+}
+
+.app-notification-title {
+  font-weight: 900;
+  color: #111827;
+}
+
+.app-notification.is-read .app-notification-title {
+  color: rgba(17, 24, 39, 0.7);
+}
+
+.app-notification-time,
+.app-notification-description,
+.app-switch-note {
+  color: rgba(17, 24, 39, 0.55);
+}
+
+.app-notification-close {
+  color: rgba(17, 24, 39, 0.35);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.app-notification-close:hover {
+  color: #111827;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 920px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Workspace Theme */
+body.dark-theme {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-sidebar: #111827;
+  --bg-hover: #1f2937;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --surface: var(--bg-card);
+  --input-bg: #020617;
+  --primary: var(--accent);
+  --primary-2: var(--accent-hover);
+  --primary-3: var(--accent-hover);
+  --body-bg: var(--bg-main);
+  --shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+  color-scheme: dark;
+}
+
+body.dark-theme {
+  background: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme ::selection {
+  background: rgba(59, 130, 246, 0.28);
+  color: var(--text-primary);
+}
+
+body.dark-theme .text-muted,
+body.dark-theme .auth-hint,
+body.dark-theme .auth-footer,
+body.dark-theme .app-page-subtitle,
+body.dark-theme .app-empty-note,
+body.dark-theme .app-loading,
+body.dark-theme .app-subtle-text,
+body.dark-theme .app-switch-note {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-theme .fw-semibold,
+body.dark-theme .fw-bold,
+body.dark-theme .text-dark,
+body.dark-theme .form-label {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select,
+body.dark-theme .form-check-input,
+body.dark-theme .form-control:disabled,
+body.dark-theme .form-control[readonly] {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+body.dark-theme .form-control::placeholder,
+body.dark-theme .form-select::placeholder,
+body.dark-theme textarea::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-theme option {
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+}
+
+body.dark-theme .form-control:focus,
+body.dark-theme .form-select:focus,
+body.dark-theme .form-check-input:focus,
+body.dark-theme .btn:focus,
+body.dark-theme .auth-primary:focus,
+body.dark-theme .auth-secondary:focus,
+body.dark-theme .app-icon-btn:focus,
+body.dark-theme .landing-link-btn:focus,
+body.dark-theme .landing-primary-btn:focus,
+body.dark-theme .auth-chip:focus,
+body.dark-theme .co-btn:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
+  outline: none !important;
+}
+
+body.dark-theme .form-check-input:checked {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+body.dark-theme .form-check-label {
+  color: var(--text-primary);
+}
+
+body.dark-theme .btn-outline-danger {
+  background: transparent !important;
+  color: var(--danger) !important;
+  border-color: rgba(239, 68, 68, 0.42) !important;
+}
+
+body.dark-theme .btn-outline-danger:hover,
+body.dark-theme .btn-outline-danger:focus {
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #fff !important;
+  border-color: var(--danger) !important;
+}
+
+body.dark-theme .alert-danger {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.32) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .alert-light {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .table,
+body.dark-theme .table > :not(caption) > * > * {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .table-light,
+body.dark-theme .table-light > th,
+body.dark-theme .table-light > td,
+body.dark-theme .table > thead > tr > th {
+  background: rgba(2, 6, 23, 0.42) !important;
+  color: var(--text-secondary) !important;
+}
+
+body.dark-theme .auth-shell {
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.12), transparent 32%),
+    var(--bg-main);
+}
+
+body.dark-theme .auth-hero,
+body.dark-theme .auth-hero.auth-hero--purple {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.22), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.18), transparent 34%),
+    linear-gradient(160deg, #0b1220, #0f172a 48%, #111827);
+}
+
+body.dark-theme .auth-panel {
+  background: transparent;
+}
+
+body.dark-theme .auth-card {
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+body.dark-theme .auth-title,
+body.dark-theme .landing-site,
+body.dark-theme .landing-branding,
+body.dark-theme .landing-footer .landing-branding {
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-subtitle,
+body.dark-theme .auth-field label,
+body.dark-theme .landing-nav-links a,
+body.dark-theme .landing-footer,
+body.dark-theme .about-card p,
+body.dark-theme .landing-card p,
+body.dark-theme .landing-flow-card p,
+body.dark-theme .landing-section p,
+body.dark-theme .landing-stat-label,
+body.dark-theme .about-card h4,
+body.dark-theme .about-contact-card p,
+body.dark-theme .landing-hero-grid p {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .auth-input {
+  background: var(--input-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-input::placeholder {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .auth-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  background: var(--input-bg);
+}
+
+body.dark-theme .auth-icon,
+body.dark-theme .auth-eye {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .auth-chip {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+body.dark-theme .auth-chip:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-chip.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-primary,
+body.dark-theme .landing-primary-btn,
+body.dark-theme .landing-cta-strip,
+body.dark-theme .about-contact-card button,
+body.dark-theme .app-new-analysis {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  border: 1px solid transparent;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
+}
+
+body.dark-theme .auth-primary:hover:not(:disabled),
+body.dark-theme .landing-primary-btn:hover,
+body.dark-theme .about-contact-card button:hover,
+body.dark-theme .app-new-analysis:hover {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+  transform: translateY(-1px);
+}
+
+body.dark-theme .auth-secondary,
+body.dark-theme .landing-link-btn,
+body.dark-theme .about-chip {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-secondary:hover:not(:disabled),
+body.dark-theme .landing-link-btn:hover,
+body.dark-theme .about-chip:hover {
+  background: var(--bg-hover);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: var(--text-primary);
+}
+
+body.dark-theme .auth-link,
+body.dark-theme .about-contact-card a {
+  color: #93c5fd;
+}
+
+body.dark-theme .auth-link:hover {
+  color: #bfdbfe;
+}
+
+body.dark-theme .auth-divider {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .auth-divider::before,
+body.dark-theme .auth-divider::after {
+  background: var(--border-color);
+}
+
+body.dark-theme .auth-strength span {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+body.dark-theme .auth-strength[data-score="1"] span:nth-child(-n + 1),
+body.dark-theme .auth-strength[data-score="2"] span:nth-child(-n + 2),
+body.dark-theme .auth-strength[data-score="3"] span:nth-child(-n + 3) {
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+body.dark-theme .landing-site {
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.1), transparent 28%),
+    var(--bg-main);
+}
+
+body.dark-theme .landing-hero-wrap,
+body.dark-theme .about-hero,
+body.dark-theme .landing-partners,
+body.dark-theme .landing-card,
+body.dark-theme .landing-flow-card,
+body.dark-theme .about-card,
+body.dark-theme .about-contact-card,
+body.dark-theme .about-contact-card--small {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--border-color);
+  box-shadow: 0 16px 34px rgba(2, 6, 23, 0.22);
+}
+
+body.dark-theme .landing-vision-pill,
+body.dark-theme .landing-card-icon {
+  background: rgba(59, 130, 246, 0.14);
+  color: #bfdbfe;
+}
+
+body.dark-theme .landing-card-media,
+body.dark-theme .landing-flow-media,
+body.dark-theme .about-socials span,
+body.dark-theme .about-chip,
+body.dark-theme .about-hero-caption {
+  border-color: var(--border-color);
+}
+
+body.dark-theme .landing-stat-value {
+  color: #bfdbfe;
+}
+
+body.dark-theme .landing-stats {
+  background: linear-gradient(135deg, #111827, #172554 55%, #1e3a8a);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+body.dark-theme .landing-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+body.dark-theme .app-shell {
+  background: var(--bg-main);
+}
+
+body.dark-theme .app-topbar {
+  background: rgba(15, 23, 42, 0.84);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(18px);
+}
+
+body.dark-theme .app-icon-btn {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.18);
+}
+
+body.dark-theme .app-icon-btn:hover {
+  background: var(--bg-hover);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-user {
+  border-left-color: var(--border-color);
+}
+
+body.dark-theme .app-user-role,
+body.dark-theme .app-brand-sub,
+body.dark-theme .app-stat-top,
+body.dark-theme .app-table th,
+body.dark-theme .app-sidebar-footer {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .app-main,
+body.dark-theme .app-content {
+  background: transparent;
+}
+
+body.dark-theme .app-sidebar {
+  background: var(--bg-sidebar);
+  border-right-color: var(--border-color);
+}
+
+body.dark-theme .app-logo {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #bfdbfe;
+}
+
+body.dark-theme .app-nav-item {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .app-nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: rgba(59, 130, 246, 0.22);
+  transform: translateX(2px);
+}
+
+body.dark-theme .app-nav-item.is-active {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+body.dark-theme .app-card,
+body.dark-theme .app-stat {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--border-color);
+  box-shadow: 0 16px 34px rgba(2, 6, 23, 0.18);
+}
+
+body.dark-theme .app-card:hover,
+body.dark-theme .app-stat:hover {
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+body.dark-theme .app-hero-banner {
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.24), transparent 28%),
+    linear-gradient(135deg, #111827, #172554 55%, #0f172a);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.22);
+}
+
+body.dark-theme .app-table th {
+  background: rgba(2, 6, 23, 0.34);
+  border-bottom-color: var(--border-color);
+}
+
+body.dark-theme .app-table td {
+  color: var(--text-primary);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+body.dark-theme .app-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+body.dark-theme .app-pill {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-pill--ok {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.32);
+  color: #86efac;
+}
+
+body.dark-theme .app-pill--prog {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.32);
+  color: #93c5fd;
+}
+
+body.dark-theme .app-progress {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+body.dark-theme .app-progress > div {
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+body.dark-theme .app-kpi-ring {
+  border-color: rgba(59, 130, 246, 0.18);
+  border-top-color: var(--accent);
+  color: var(--accent);
+}
+
+body.dark-theme .app-gradient-panel {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(30, 41, 59, 0.95));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-gradient-panel .app-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-gradient-panel .auth-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-gradient-panel .auth-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.dark-theme .app-notification {
+  background: rgba(15, 23, 42, 0.64);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-theme .app-notification.is-read {
+  background: rgba(30, 41, 59, 0.54);
+}
+
+body.dark-theme .app-notification-title {
+  color: var(--text-primary);
+}
+
+body.dark-theme .app-notification.is-read .app-notification-title {
+  color: rgba(241, 245, 249, 0.8);
+}
+
+body.dark-theme .app-notification-time,
+body.dark-theme .app-notification-description,
+body.dark-theme .app-switch-note {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .app-notification-close {
+  color: var(--text-secondary);
+}
+
+body.dark-theme .app-notification-close:hover {
+  color: var(--text-primary);
 }

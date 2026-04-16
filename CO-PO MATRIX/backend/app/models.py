@@ -18,9 +18,26 @@ class User(Base):
   created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
   matrices = relationship("MatrixHistory", back_populates="user")
+  settings = relationship("UserSettings", back_populates="user", uselist=False)
 
   def __repr__(self):
     return f"<User id={self.id} email={self.email}>"
+
+class UserSettings(Base):
+  __tablename__ = "user_settings"
+
+  id = Column(Integer, primary_key=True, index=True)
+  user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
+  department = Column(String(200), default="")
+  default_model = Column(String(50), default="hybrid")
+  email_notifs = Column(Boolean, default=True)
+  auto_save = Column(Boolean, default=True)
+  dark_mode = Column(Boolean, default=False)
+  
+  user = relationship("User", back_populates="settings")
+
+  def __repr__(self):
+    return f"<UserSettings user_id={self.user_id}>"
 
 
 class MatrixHistory(Base):

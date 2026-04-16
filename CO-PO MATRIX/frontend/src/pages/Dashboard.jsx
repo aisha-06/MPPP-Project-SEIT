@@ -47,7 +47,7 @@ export default function Dashboard() {
         <div className="app-stat">
           <div className="app-stat-top">
             <span>Saved Reports</span>
-            <span style={{ color: "rgba(17,24,39,0.45)" }}>Stable</span>
+            <span style={{ color: "var(--text-secondary)" }}>Stable</span>
           </div>
           <div className="app-stat-value">452</div>
         </div>
@@ -61,9 +61,9 @@ export default function Dashboard() {
         <div className="app-stat">
           <div className="app-stat-top" style={{ justifyContent: "space-between" }}>
             <span>Accuracy Score</span>
-            <span className="app-kpi-ring">92%</span>
+            <span className="app-kpi-ring">82%</span>
           </div>
-          <div style={{ marginTop: 10, color: "rgba(17,24,39,0.55)", fontWeight: 800, fontSize: 12 }}>
+          <div style={{ marginTop: 10, color: "var(--text-secondary)", fontWeight: 800, fontSize: 12 }}>
             Model confidence
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function Dashboard() {
         <div className="app-card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
             <div style={{ fontWeight: 950 }}>Recent Analysis Matrices</div>
-            <button className="auth-link" type="button" onClick={() => navigate("/history")}>
+            <button className=" auth-primary" type="button" onClick={() => navigate("/history")}>
               View All History
             </button>
           </div>
@@ -90,13 +90,13 @@ export default function Dashboard() {
               </thead>
               <tbody>
                 {loading ? (
-                    <tr><td colSpan="4">Loading recent matrices...</td></tr>
+                  <tr><td colSpan="4">Loading recent matrices...</td></tr>
                 ) : recent.length === 0 ? (
-                    <tr><td colSpan="4">No matrices generated yet.</td></tr>
+                  <tr><td colSpan="4">No matrices generated yet.</td></tr>
                 ) : (
                   recent.map((r) => (
                     <tr key={r.id} style={{ cursor: 'pointer' }} onClick={() => navigate('/history')}>
-                      <td style={{ fontWeight: 900, color: "rgba(17,24,39,0.85)" }}>{r.subject}</td>
+                      <td style={{ fontWeight: 900, color: "var(--text-primary)" }}>{r.subject}</td>
                       <td>Academic Review</td>
                       <td>
                         <span className={`app-pill ${r.status === "Completed" ? "app-pill--ok" : "app-pill--prog"}`}>
@@ -116,25 +116,25 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="app-card" style={{ background: "linear-gradient(135deg, rgba(15,109,149,0.98), rgba(19,138,185,0.92))", color: "white", border: 0 }}>
-          <div className="app-pill" style={{ background: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.22)", color: "white" }}>
-            ✨ AI Insight
+        <div className="app-card app-gradient-panel">
+          <div className="app-pill">
+            ✨ Upcoming AI Insight
           </div>
           <div style={{ marginTop: 12, fontWeight: 950, fontSize: 18 }}>Multilingual Input Peak</div>
-          <div style={{ marginTop: 8, color: "rgba(255,255,255,0.78)", fontSize: 13, lineHeight: 1.5 }}>
+          <div style={{ marginTop: 8, color: "var(--text-secondary)", fontSize: 13, lineHeight: 1.5 }}>
             We’ve detected a 60% increase in Mandarin source documents this week. Consider enabling the
             “Contextual Dialect” filter for higher precision.
           </div>
           <button
             type="button"
             className="auth-secondary"
-            style={{ marginTop: 16, border: 0, background: "rgba(255,255,255,0.18)", color: "white" }}
+            style={{ marginTop: 16 }}
             onClick={() => navigate("/reports")}
           >
             Apply Strategy
           </button>
 
-          <button
+          {/* <button
             type="button"
             className="app-icon-btn"
             style={{ marginTop: 18, borderColor: "rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.12)", color: "white" }}
@@ -142,7 +142,7 @@ export default function Dashboard() {
             title="New Analysis"
           >
             <i className="bi bi-plus-lg" />
-          </button>
+          </button> */}
         </div>
       </div>
     </DashboardLayout>

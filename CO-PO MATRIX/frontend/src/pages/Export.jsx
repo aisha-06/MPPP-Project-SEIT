@@ -85,6 +85,7 @@ const Export = () => {
           <p>Configure and export CO-PO mapping reports for accreditation and review.</p>
         </div>
       </div>
+      <br></br>
 
       <div className="row g-4">
         <div className="col-md-7">
@@ -172,13 +173,13 @@ const Export = () => {
               onChange={handleOptionChange}
             />
 
-            <Form.Check
+            {/* <Form.Check
               type="checkbox"
               label="Include Language Translation"
               name="includeLanguage"
               checked={options.includeLanguage}
               onChange={handleOptionChange}
-            />
+            /> */}
 
             <div className="mt-4 d-grid">
               <Button variant="none" className="btn-custom-gradient" onClick={handleExport}>
@@ -188,7 +189,7 @@ const Export = () => {
 
             {selectedReport ? (
               <div
-                style={{ marginTop: 12, fontSize: 12, color: "rgba(17,24,39,0.6)", fontWeight: 700 }}
+                style={{ marginTop: 12, fontSize: 12, color: "var(--text-secondary)", fontWeight: 700 }}
               >
                 Selected: {selectedReport.subject} ({selectedReport.branch}, Sem {selectedReport.semester})
               </div>

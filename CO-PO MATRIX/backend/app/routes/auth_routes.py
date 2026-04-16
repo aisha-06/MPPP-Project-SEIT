@@ -5,10 +5,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models import User
-from auth import create_access_token
+from auth import create_access_token, get_current_user_id
 from email_service import send_welcome_email
 from otp_service import is_twilio_enabled, send_and_store_otp, verify_otp
+from app.models import User, UserSettings
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
@@ -201,3 +201,64 @@ async def verify_login_otp(body: PhoneOtpVerifyRequest, db: AsyncSession = Depen
     access_token=token,
     user={"id": user.id, "name": user.name, "email": user.email},
   )
+
+
+class ProfileUpdateRequest(BaseModel):
+  name: str
+  department: str = ""
+  default_model: str = "hybrid"
+  email_notifs: bool = True
+  auto_save: bool = True
+  dark_mode: bool = False
+
+@router.get("/me")
+async def get_me(user_id: int = Depends(get_current_user_id), db: AsyncSession = Depends(get_db)):
+  result = await db.execute(select(User).where(User.id == user_id))
+  user = result.scalars().first()
+  if not user:
+    raise HTTPException(status_code=404, detail="User not found")
+
+  settings_result = await db.execute(select(UserSettings).where(UserSettings.user_id == user_id))
+  settings = settings_result.scalars().first()
+  if not settings:
+    settings = UserSettings(user_id=user_id)
+    db.add(settings)
+    await db.commit()
+    await db.refresh(settings)
+
+  return {
+    "user": {"id": user.id, "name": user.name, "email": user.email, "role": "Faculty"},
+    "settings": {
+      "department": settings.department,
+      "defaultModel": settings.default_model,
+      "emailNotifs": settings.email_notifs,
+      "autoSave": settings.auto_save,
+      "darkMode": settings.dark_mode
+    }
+  }
+
+
+@router.put("/me")
+async def update_me(body: ProfileUpdateRequest, user_id: int = Depends(get_current_user_id), db: AsyncSession = Depends(get_db)):
+  result = await db.execute(select(User).where(User.id == user_id))
+  user = result.scalars().first()
+  if not user:
+    raise HTTPException(status_code=404, detail="User not found")
+  
+  user.name = body.name
+
+  settings_result = await db.execute(select(UserSettings).where(UserSettings.user_id == user_id))
+  settings = settings_result.scalars().first()
+  if not settings:
+    settings = UserSettings(user_id=user_id)
+    db.add(settings)
+
+  settings.department = body.department
+  settings.default_model = body.default_model
+  settings.email_notifs = body.email_notifs
+  settings.auto_save = body.auto_save
+  settings.dark_mode = body.dark_mode
+
+  await db.commit()
+  
+  return {"message": "Profile updated successfully"}

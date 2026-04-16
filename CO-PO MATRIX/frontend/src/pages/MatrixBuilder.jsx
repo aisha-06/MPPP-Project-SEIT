@@ -70,7 +70,7 @@ export default function MatrixBuilder() {
             <div style={{ fontWeight: 950, fontSize: 18 }}>Matrix Creation</div>
             <div
               style={{
-                color: "rgba(17,24,39,0.55)",
+                color: "var(--text-secondary)",
                 fontSize: 12,
                 fontWeight: 800,
                 marginTop: 4,
@@ -111,57 +111,44 @@ export default function MatrixBuilder() {
         <div style={{ marginTop: 14 }} className="row g-3">
           <div className="col-md-4">
             <label className="form-label fw-semibold">Branch</label>
-            <select
-              className="form-select"
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter Branch"
               value={branch}
               onChange={(e) => {
                 clearGeneratedState();
                 setBranch(e.target.value);
               }}
-            >
-              <option value="">Select Branch</option>
-              <option value="CSE">CSE</option>
-              <option value="IT">IT</option>
-              <option value="ECE">ECE</option>
-              <option value="ME">ME</option>
-            </select>
+            />
           </div>
 
           <div className="col-md-4">
             <label className="form-label fw-semibold">Semester</label>
-            <select
-              className="form-select"
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter Semester"
               value={semester}
               onChange={(e) => {
                 clearGeneratedState();
                 setSemester(e.target.value);
               }}
-            >
-              <option value="">Select Semester</option>
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
-                <option key={sem} value={sem}>
-                  Semester {sem}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div className="col-md-4">
             <label className="form-label fw-semibold">Subject</label>
-            <select
-              className="form-select"
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter Subject"
               value={subject}
               onChange={(e) => {
                 clearGeneratedState();
                 setSubject(e.target.value);
               }}
-            >
-              <option value="">Select Subject</option>
-              <option value="DSA">DSA</option>
-              <option value="DBMS">DBMS</option>
-              <option value="OS">Operating System</option>
-              <option value="CN">Computer Networks</option>
-            </select>
+            />
           </div>
         </div>
 
@@ -186,7 +173,7 @@ export default function MatrixBuilder() {
           </div>
           {!isCourseSelected && (
             <div
-              style={{ marginTop: 10, color: "rgba(17,24,39,0.55)", fontSize: 12, fontWeight: 800 }}
+              style={{ marginTop: 10, color: "var(--text-secondary)", fontSize: 12, fontWeight: 800 }}
             >
               Fill Branch, Semester, Subject and all CO statements to generate the matrix.
             </div>
@@ -215,7 +202,7 @@ export default function MatrixBuilder() {
               <div className="app-card" style={{ textAlign: "center", padding: 26 }}>
                 <div style={{ fontWeight: 950 }}>Ready when you are</div>
                 <div
-                  style={{ marginTop: 8, color: "rgba(17,24,39,0.55)", fontWeight: 800, fontSize: 12 }}
+                  style={{ marginTop: 8, color: "var(--text-secondary)", fontWeight: 800, fontSize: 12 }}
                 >
                   Use the form above and click "Generate Matrix".
                 </div>
@@ -232,7 +219,7 @@ export default function MatrixBuilder() {
               <div style={{ fontWeight: 950, marginBottom: 8 }}>Mapping Justification</div>
               <div
                 style={{
-                  color: "rgba(17,24,39,0.55)",
+                  color: "var(--text-secondary)",
                   fontWeight: 800,
                   fontSize: 12,
                   lineHeight: 1.5,

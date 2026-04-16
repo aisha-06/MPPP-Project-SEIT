@@ -65,7 +65,7 @@ export default function ExplanationPanel({
 
           {mappingData.length > 0 ? (
             <table className="table table-bordered table-sm text-center align-middle">
-              <thead className="table-light">
+              <thead>
                 <tr>
                   <th>CO</th>
                   <th>PO</th>

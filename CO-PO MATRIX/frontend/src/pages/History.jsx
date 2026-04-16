@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Toaster, toast } from "react-hot-toast";
 import { useAuth } from "../context/AuthContext";
 import DashboardLayout from "../components/DashboardLayout";
-import { fetchMatrixHistoryFromAPI } from "../utils/matrix";
+import { fetchMatrixHistoryFromAPI, deleteMatrixHistoryFromAPI } from "../utils/matrix";
 
 export default function History() {
   const navigate = useNavigate();
@@ -49,6 +49,17 @@ export default function History() {
       })
     );
     navigate("/matrix-builder");
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this analysis?")) return;
+    try {
+      await deleteMatrixHistoryFromAPI(id);
+      setHistory((prev) => prev.filter((item) => item.id !== id));
+      toast.success("Analysis deleted.");
+    } catch (err) {
+      toast.error("Failed to delete entry from server.");
+    }
   };
 
   const formatDate = (iso) => {
@@ -103,7 +114,7 @@ export default function History() {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <input
               className="form-control"
-              style={{ width: 220 }}
+              style={{ width: 250 }}
               placeholder="Search by subject or branch..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -119,27 +130,18 @@ export default function History() {
               <option value="90">Last 90 Days</option>
               <option value="all">All time</option>
             </select>
-            <select
-              className="form-select"
-              style={{ width: 160 }}
-              value={accuracy}
-              onChange={(e) => setAccuracy(e.target.value)}
-            >
-              <option value="any">Any Accuracy</option>
-              <option value="90">90%+</option>
-              <option value="80">80%+</option>
-            </select>
+
           </div>
         </div>
 
         <div style={{ marginTop: 14, overflowX: "auto" }}>
           {loading ? (
-            <div style={{ padding: 18, color: "rgba(17,24,39,0.6)", fontWeight: 800 }}>Loading...</div>
+            <div className="app-loading">Loading...</div>
           ) : filtered.length === 0 ? (
-            <div style={{ padding: 28, textAlign: "center" }}>
+            <div className="app-empty-state" style={{ padding: 28 }}>
               <div style={{ fontWeight: 950 }}>No matrices found</div>
               <div
-                style={{ marginTop: 8, color: "rgba(17,24,39,0.55)", fontWeight: 800, fontSize: 12 }}
+                style={{ marginTop: 8, color: "var(--text-secondary)", fontWeight: 800, fontSize: 12 }}
               >
                 Generate a matrix and it will appear here automatically.
               </div>
@@ -159,15 +161,12 @@ export default function History() {
                   <th>Matrix Preview</th>
                   <th>Subject & Title</th>
                   <th>Analysis Type</th>
-                  <th>Accuracy</th>
                   <th>Status</th>
                   <th style={{ width: 120 }}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((item) => {
-                  const acc = item.accuracy ?? 0.92;
-                  const pct = acc <= 1 ? Math.round(acc * 100) : Math.round(acc);
                   const status = item.status || "Completed";
                   return (
                     <tr key={item.id}>
@@ -175,11 +174,11 @@ export default function History() {
                         <span className="app-pill">#</span>
                       </td>
                       <td>
-                        <div style={{ fontWeight: 950, color: "rgba(17,24,39,0.85)" }}>
+                        <div style={{ fontWeight: 950, color: "var(--text-primary)" }}>
                           {item.subject}
                         </div>
                         <div
-                          style={{ marginTop: 4, color: "rgba(17,24,39,0.55)", fontWeight: 800, fontSize: 12 }}
+                          style={{ marginTop: 4, color: "var(--text-secondary)", fontWeight: 800, fontSize: 12 }}
                         >
                           {item.branch} - Sem {item.semester} - {formatDate(item.created_at)}
                         </div>
@@ -188,31 +187,33 @@ export default function History() {
                         <span className="app-pill">Academic Review</span>
                       </td>
                       <td>
-                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                          <div className="app-progress" style={{ width: 120 }}>
-                            <div style={{ width: `${pct}%` }} />
-                          </div>
-                          <div style={{ fontWeight: 950 }}>{pct}%</div>
-                        </div>
-                      </td>
-                      <td>
                         <span
-                          className={`app-pill ${
-                            status === "Completed" ? "app-pill--ok" : "app-pill--prog"
-                          }`}
+                          className={`app-pill ${status === "Completed" ? "app-pill--ok" : "app-pill--prog"
+                            }`}
                         >
                           {status}
                         </span>
                       </td>
                       <td>
-                        <button
-                          className="auth-secondary"
-                          type="button"
-                          style={{ height: 36, padding: "0 12px" }}
-                          onClick={() => handleReload(item)}
-                        >
-                          Open
-                        </button>
+                        <div style={{ display: "flex", gap: 6 }}>
+                          <button
+                            className="auth-secondary"
+                            type="button"
+                            style={{ height: 36, padding: "0 12px" }}
+                            onClick={() => handleReload(item)}
+                          >
+                            Open
+                          </button>
+                          <button
+                            className="btn btn-outline-danger"
+                            type="button"
+                            style={{ height: 36, width: 36, padding: 0, display: "flex", alignItems: "center", justifyContent: "center" }}
+                            onClick={() => handleDelete(item.id)}
+                            title="Delete"
+                          >
+                            <i className="bi bi-trash" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );

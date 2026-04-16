@@ -22,18 +22,39 @@ const Matrix = ({
   const [error, setError] = useState("");
   const [confidence, setConfidence] = useState(0);
 
-  const getColor = (value) => {
-    switch (value) {
-      case 3:
-        return "#22c55e";
-      case 2:
-        return "#facc15";
-      case 1:
-        return "#fb923c";
-      default:
-        return "#e5e7eb";
-    }
+  // Undo History
+  const [undoStack, setUndoStack] = useState([]);
+
+  const handleUndo = () => {
+    if (undoStack.length === 0) return;
+
+    const lastState = undoStack[undoStack.length - 1];
+    setUndoStack(prev => prev.slice(0, -1));
+
+    setMatrix(lastState.matrix);
+    setDetailRows(lastState.details);
+    
+    onMatrixChange?.({
+      levels: lastState.matrix,
+      details: lastState.details,
+      model: "hybrid-manual-edit",
+      pos: activePos,
+      confidence: confidence
+    });
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Check for Ctrl+Z or Cmd+Z
+      if ((e.ctrlKey || e.metaKey) && e.key === "z") {
+        e.preventDefault();
+        handleUndo();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [undoStack, matrix, detailRows]);
 
   useEffect(() => {
     let cancelled = false;
@@ -83,6 +104,7 @@ const Matrix = ({
         setDetailRows(result.details || []);
         setActivePos(Array.isArray(result.pos) ? result.pos : pos);
         setConfidence(Number(result.confidence || 0));
+        setUndoStack([]); // Clear undo history on new generation
 
         onMatrixChange?.({
           levels: result.levels || [],
@@ -125,6 +147,46 @@ const Matrix = ({
     };
   }, [branch, cos, currentUser, onMatrixChange, pos, semester, subject]);
 
+  const handleCellClick = (rowIndex, colIndex) => {
+    // Save current state to undo stack
+    setUndoStack(prev => [...prev, { matrix: JSON.parse(JSON.stringify(matrix)), details: JSON.parse(JSON.stringify(detailRows)) }]);
+
+    const currentVal = matrix[rowIndex][colIndex];
+    const newVal = (currentVal + 1) % 4;
+    
+    const newMatrix = [...matrix];
+    newMatrix[rowIndex] = [...newMatrix[rowIndex]];
+    newMatrix[rowIndex][colIndex] = newVal;
+    
+    setMatrix(newMatrix);
+
+    const newDetails = [...detailRows];
+    newDetails[rowIndex] = [...newDetails[rowIndex]];
+    if (newDetails[rowIndex][colIndex]) {
+        newDetails[rowIndex][colIndex] = {
+            ...newDetails[rowIndex][colIndex],
+            level: newVal,
+            rubric_level: newVal,
+            ai_explanation: newVal === 0 
+                ? "Manually set to No Correlation." 
+                : `Manually adjusted correlation level to ${newVal}.`
+        };
+    }
+    setDetailRows(newDetails);
+
+    onMatrixChange?.({
+      levels: newMatrix,
+      details: newDetails,
+      model: "hybrid-manual-edit",
+      pos: activePos,
+      confidence: confidence
+    });
+
+    if (hoveredCell && hoveredCell.coId === `CO${rowIndex + 1}` && hoveredCell.po === activePos[colIndex]) {
+        setHoveredCell(prev => ({ ...prev, value: newVal }));
+    }
+  };
+
   const getJustification = (value) => {
     switch (value) {
       case 3:
@@ -147,10 +209,28 @@ const Matrix = ({
         className="mb-3"
         style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}
       >
-        <h6 className="fw-semibold mb-0">CO-PO Matrix</h6>
+        <div>
+           <h6 className="fw-semibold mb-0">CO-PO Matrix</h6>
+           <div style={{ fontSize: "11px", color: "var(--text-secondary)" }}>
+            Click cells to cycle levels (0-3). 
+            <span style={{ marginLeft: 8, color: "var(--accent)", fontWeight: 700 }}>Ctrl+Z to Undo</span>
+           </div>
+        </div>
         {matrix.length > 0 && !loading ? (
-          <div className="text-muted small">
-            Estimated Accuracy: <strong>{accuracyPercent}%</strong>
+          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            {undoStack.length > 0 && (
+                <button 
+                    type="button"
+                    className="matrix-undo-btn"
+                    onClick={handleUndo}
+                    title="Undo last edit (Ctrl+Z)"
+                >
+                    <i className="bi bi-arrow-counterclockwise" /> Undo
+                </button>
+            )}
+            <div className="text-muted small">
+                Estimated Accuracy: <strong>{accuracyPercent}%</strong>
+            </div>
           </div>
         ) : null}
       </div>
@@ -162,8 +242,8 @@ const Matrix = ({
           <div className="text-muted">No matrix generated yet.</div>
         ) : null}
 
-        <table className="table table-bordered text-center align-middle">
-          <thead className="table-light">
+        <table className="table table-bordered text-center align-middle matrix-table">
+          <thead>
             <tr>
               <th style={{ minWidth: "100px" }}>CO / PO</th>
               {activePos.map((po) => (
@@ -174,7 +254,7 @@ const Matrix = ({
           <tbody>
             {matrix.map((row, i) => (
               <tr key={i}>
-                <td className="fw-semibold" title={cos[i]}>
+                <td className="fw-semibold matrix-row-label" title={cos[i]}>
                   {`CO${i + 1}`}
                 </td>
                 {Array.isArray(row)
@@ -183,7 +263,9 @@ const Matrix = ({
                       return (
                         <td
                           key={j}
+                          className={`matrix-cell ${hoveredCell?.coId === `CO${i + 1}` && hoveredCell?.po === activePos[j] ? "is-hovered" : ""}`}
                           data-value={val}
+                          onClick={() => handleCellClick(i, j)}
                           onMouseEnter={() =>
                             setHoveredCell({
                               coId: `CO${i + 1}`,
@@ -196,10 +278,6 @@ const Matrix = ({
                           }
                           onMouseLeave={() => setHoveredCell(null)}
                           style={{
-                            cursor: "pointer",
-                            backgroundColor: getColor(val),
-                            color: val > 1 ? "#fff" : "#000",
-                            fontWeight: "bold",
                             transform:
                               hoveredCell?.coId === `CO${i + 1}` && hoveredCell?.po === activePos[j]
                                 ? "scale(1.1)"
@@ -218,20 +296,28 @@ const Matrix = ({
           </tbody>
         </table>
 
-        <div style={{ marginTop: 10, fontSize: 12 }}>
-          <span style={{ background: "#22c55e", padding: "4px 8px", marginRight: 6 }}>3</span>
-          Strong
-          <span style={{ background: "#facc15", padding: "4px 8px", margin: "0 6px" }}>2</span>
-          Moderate
-          <span style={{ background: "#fb923c", padding: "4px 8px", margin: "0 6px" }}>1</span>
-          Low
-          <span style={{ background: "#e5e7eb", padding: "4px 8px", marginLeft: 6 }}>0</span>
-          None
+        <div className="matrix-legend">
+          <div className="matrix-legend-item">
+            <span className="matrix-legend-swatch" data-value="3">3</span>
+            Strong
+          </div>
+          <div className="matrix-legend-item">
+            <span className="matrix-legend-swatch" data-value="2">2</span>
+            Moderate
+          </div>
+          <div className="matrix-legend-item">
+            <span className="matrix-legend-swatch" data-value="1">1</span>
+            Low
+          </div>
+          <div className="matrix-legend-item">
+            <span className="matrix-legend-swatch" data-value="0">0</span>
+            None
+          </div>
         </div>
       </div>
 
       {hoveredCell ? (
-        <div className="alert alert-light mt-3 border">
+        <div className="matrix-hover-card">
           <strong>{hoveredCell.coId}</strong> to <strong>{hoveredCell.po}</strong>
           <br />
           {hoveredCell.coText}

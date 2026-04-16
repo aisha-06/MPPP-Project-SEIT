@@ -107,3 +107,24 @@ async def get_history_item(
     if not history_item:
         raise HTTPException(status_code=404, detail="History not found")
     return history_item
+
+
+@router.delete("/history/{history_id}")
+async def delete_history_item(
+    history_id: int,
+    db: AsyncSession = Depends(get_db),
+    user_id: int = Depends(get_current_user_id)
+):
+    result = await db.execute(
+        select(MatrixHistory).where(
+            MatrixHistory.id == history_id,
+            MatrixHistory.user_id == user_id
+        )
+    )
+    history_item = result.scalars().first()
+    if not history_item:
+        raise HTTPException(status_code=404, detail="History not found")
+
+    await db.delete(history_item)
+    await db.commit()
+    return {"status": "deleted", "id": history_id}

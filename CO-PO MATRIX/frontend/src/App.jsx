@@ -12,6 +12,8 @@ import Login from "./pages/Login";
 import MatrixBuilder from "./pages/MatrixBuilder";
 import Profile from "./pages/Profile";
 import Signup from "./pages/Signup";
+import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
 
 const protectedPage = (element) => <ProtectedRoute>{element}</ProtectedRoute>;
 
@@ -26,6 +28,8 @@ function App() {
       <Route path="/history" element={protectedPage(<History />)} />
       <Route path="/reports" element={protectedPage(<Export />)} />
       <Route path="/export" element={protectedPage(<Export />)} />
+      <Route path="/notifications" element={protectedPage(<Notifications />)} />
+      <Route path="/settings" element={protectedPage(<Settings />)} />
       <Route path="/matrix-builder" element={protectedPage(<MatrixBuilder />)} />
       <Route path="/matrix" element={protectedPage(<MatrixBuilder />)} />
       <Route path="/signup" element={<Signup />} />

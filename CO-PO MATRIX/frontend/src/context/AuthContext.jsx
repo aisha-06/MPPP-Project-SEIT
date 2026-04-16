@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
+const THEME_STORAGE_KEY = "themeMode";
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("token") || null);
@@ -11,6 +12,16 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
+  const [theme, setThemeState] = useState(() => localStorage.getItem(THEME_STORAGE_KEY) || "light");
+
+  useEffect(() => {
+    document.body.classList.toggle("dark-theme", theme === "dark");
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  function setTheme(nextTheme) {
+    setThemeState(nextTheme === "dark" ? "dark" : "light");
+  }
 
   function login(newToken, userData) {
     setToken(newToken);
@@ -32,7 +43,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ token, user, login, logout, updateUser }}>
+    <AuthContext.Provider value={{ token, user, login, logout, updateUser, theme, setTheme }}>
       {children}
     </AuthContext.Provider>
   );

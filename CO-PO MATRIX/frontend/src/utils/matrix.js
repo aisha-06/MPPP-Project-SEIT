@@ -707,6 +707,16 @@ export const fetchMatrixHistoryFromAPI = async () => {
     }
 };
 
+export const deleteMatrixHistoryFromAPI = async (id) => {
+    try {
+        const response = await api.delete(`/matrix/history/${id}`);
+        return response.data;
+    } catch (error) {
+        console.error("Error deleting matrix history:", error);
+        throw error;
+    }
+};
+
 /**
  * @deprecated Use fetchMatrixHistoryFromAPI instead
  */
