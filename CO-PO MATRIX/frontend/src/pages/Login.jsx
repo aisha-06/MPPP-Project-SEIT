@@ -103,11 +103,10 @@ export default function Login() {
       <Toaster position="top-right" />
 
       <section className="auth-hero">
-        <div className="auth-brand">
-
+        <Link to="/" className="auth-brand" aria-label="Go to MatrixHub landing page">
           <img className="landing-logo" src={brandLogo} alt="MatrixHub logo" />
-          <div> <h3>MatrixHub</h3></div>
-        </div>
+          <div><h3>MatrixHub</h3></div>
+        </Link>
 
         <h1>
           The Future of Academic <span className="accent">Intelligence</span>

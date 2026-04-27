@@ -30,7 +30,7 @@ const Export = () => {
         const data = await fetchMatrixHistoryFromAPI();
         setHistory(data);
         if (data.length > 0) {
-          setSelectedReportId(data[0].id);
+          setSelectedReportId(String(data[0].id));
         }
       } catch (err) {
         toast.error("Failed to load matrices from server.");
@@ -42,7 +42,7 @@ const Export = () => {
   }, [user?.id]);
 
   const selectedReport = useMemo(
-    () => history.find((item) => item.id === selectedReportId) || null,
+    () => history.find((item) => String(item.id) === String(selectedReportId)) || null,
     [history, selectedReportId]
   );
 
@@ -51,14 +51,14 @@ const Export = () => {
     setOptions({ ...options, [name]: checked });
   };
 
-  const handleExport = () => {
+  const handleExport = async () => {
     if (!selectedReport) {
       toast.error("Generate a matrix first so there is something to export.");
       return;
     }
 
     try {
-      exportMatrixReport({
+      await exportMatrixReport({
         entry: selectedReport,
         title,
         notes,
@@ -67,7 +67,7 @@ const Export = () => {
       });
       toast.success(
         format === "PDF"
-          ? "Print dialog opened for your report."
+          ? "Print dialog opened. Choose Save as PDF in the destination options."
           : "Word report downloaded successfully."
       );
     } catch (error) {

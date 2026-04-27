@@ -109,11 +109,10 @@ export default function Signup() {
       <Toaster position="top-right" />
 
       <section className="auth-hero auth-hero--purple">
-        <div className="auth-brand">
-
+        <Link to="/" className="auth-brand" aria-label="Go to MatrixHub landing page">
           <img className="landing-logo" src={brandLogo} alt="MatrixHub logo" />
-          <div> <h3>MatrixHub</h3></div>
-        </div>
+          <div><h3>MatrixHub</h3></div>
+        </Link>
 
         <h1>
           Elevate Your <br /> Academic <span className="accent">Intelligence.</span>
@@ -181,7 +180,7 @@ export default function Signup() {
                   <input
                     className="auth-input"
                     type="tel"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91XXXXXXXXXX"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required

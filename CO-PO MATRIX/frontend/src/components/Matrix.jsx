@@ -11,7 +11,8 @@ const Matrix = ({
   subject = "",
   branch = "",
   semester = "",
-  currentUser,
+  initialMatrixData = null,
+  skipGeneration = false,
   onMatrixChange,
 }) => {
   const [matrix, setMatrix] = useState([]);
@@ -57,7 +58,27 @@ const Matrix = ({
   }, [undoStack, matrix, detailRows]);
 
   useEffect(() => {
+    if (!skipGeneration || !initialMatrixData) {
+      return;
+    }
+
+    setMatrix(initialMatrixData.levels || []);
+    setDetailRows(initialMatrixData.details || []);
+    setActivePos(Array.isArray(initialMatrixData.pos) ? initialMatrixData.pos : pos);
+    setConfidence(Number(initialMatrixData.confidence || 0));
+    setUndoStack([]);
+    setError("");
+    setLoading(false);
+  }, [initialMatrixData, pos, skipGeneration]);
+
+  useEffect(() => {
     let cancelled = false;
+
+    if (skipGeneration) {
+      return () => {
+        cancelled = true;
+      };
+    }
 
     const runMatrixGeneration = async () => {
       setLoading(true);
@@ -145,7 +166,7 @@ const Matrix = ({
     return () => {
       cancelled = true;
     };
-  }, [branch, cos, currentUser, onMatrixChange, pos, semester, subject]);
+  }, [branch, cos, onMatrixChange, pos, semester, skipGeneration, subject]);
 
   const handleCellClick = (rowIndex, colIndex) => {
     // Save current state to undo stack

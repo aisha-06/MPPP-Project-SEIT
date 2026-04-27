@@ -87,8 +87,8 @@ export default function AboutUs() {
                 <h4>{member.role}</h4>
                 <p>{member.bio}</p>
                 <div className="about-socials">
-                  <span>in</span>
-                  <span>✕</span>
+                  <span link="https://www.linkedin.com/in/member.name">in</span>
+                  <span link="https://twitter.com/member.name">✕</span>
                 </div>
               </article>
             ))}
@@ -111,6 +111,7 @@ export default function AboutUs() {
           </article>
         </section>
       </main>
+        <hr style={{ margin: "40px 0", borderColor: "var(--border)" }} />
 
       <footer className="landing-footer">
         <div className="landing-branding">

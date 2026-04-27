@@ -168,18 +168,70 @@ const buildHtml = ({ entry, title, notes, options }) => {
   `;
 };
 
-export const exportMatrixReport = ({ entry, title, notes, format, options }) => {
+const printHtmlDocument = (html) =>
+  new Promise((resolve, reject) => {
+    const iframe = document.createElement("iframe");
+    const htmlBlob = new Blob([html], { type: "text/html" });
+    const htmlUrl = URL.createObjectURL(htmlBlob);
+    let settled = false;
+
+    const cleanup = () => {
+      window.setTimeout(() => {
+        URL.revokeObjectURL(htmlUrl);
+        iframe.remove();
+      }, 1000);
+    };
+
+    const finish = (callback) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      callback();
+      cleanup();
+    };
+
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.style.visibility = "hidden";
+
+    iframe.onload = () => {
+      const targetWindow = iframe.contentWindow;
+      if (!targetWindow) {
+        finish(() => reject(new Error("Unable to access the print window.")));
+        return;
+      }
+
+      targetWindow.focus();
+      window.setTimeout(() => {
+        try {
+          targetWindow.print();
+          finish(resolve);
+        } catch (error) {
+          finish(() =>
+            reject(new Error(error?.message || "Unable to open the print dialog for PDF export."))
+          );
+        }
+      }, 300);
+    };
+
+    iframe.onerror = () => {
+      finish(() => reject(new Error("Unable to prepare the report for PDF export.")));
+    };
+
+    document.body.appendChild(iframe);
+    iframe.src = htmlUrl;
+  });
+
+export const exportMatrixReport = async ({ entry, title, notes, format, options }) => {
   const html = buildHtml({ entry, title, notes, options });
 
   if (format === "PDF") {
-    const printableWindow = window.open("", "_blank", "noopener,noreferrer");
-    if (!printableWindow) {
-      throw new Error("Unable to open the print window. Please allow pop-ups and try again.");
-    }
-    printableWindow.document.write(html);
-    printableWindow.document.close();
-    printableWindow.focus();
-    printableWindow.print();
+    await printHtmlDocument(html);
     return;
   }
 

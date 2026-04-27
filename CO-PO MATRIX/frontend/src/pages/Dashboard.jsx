@@ -42,21 +42,21 @@ export default function Dashboard() {
             <span>Total Matrices</span>
             <span style={{ color: "rgba(16,185,129,1)" }}>+12%</span>
           </div>
-          <div className="app-stat-value">1,284</div>
+          <div className="app-stat-value">500</div>
         </div>
         <div className="app-stat">
           <div className="app-stat-top">
             <span>Saved Reports</span>
             <span style={{ color: "var(--text-secondary)" }}>Stable</span>
           </div>
-          <div className="app-stat-value">452</div>
+          <div className="app-stat-value">352</div>
         </div>
         <div className="app-stat">
           <div className="app-stat-top">
             <span>Faculty Edits</span>
             <span style={{ color: "rgba(239,68,68,1)" }}>-2%</span>
           </div>
-          <div className="app-stat-value">89</div>
+          <div className="app-stat-value">79</div>
         </div>
         <div className="app-stat">
           <div className="app-stat-top" style={{ justifyContent: "space-between" }}>
@@ -121,7 +121,7 @@ export default function Dashboard() {
             ✨ Upcoming AI Insight
           </div>
           <div style={{ marginTop: 12, fontWeight: 950, fontSize: 18 }}>Multilingual Input Peak</div>
-          <div style={{ marginTop: 8, color: "var(--text-secondary)", fontSize: 13, lineHeight: 1.5 }}>
+          <div style={{ marginTop: 8,  fontSize: 13, lineHeight: 1.5 }}>
             We’ve detected a 60% increase in Mandarin source documents this week. Consider enabling the
             “Contextual Dialect” filter for higher precision.
           </div>

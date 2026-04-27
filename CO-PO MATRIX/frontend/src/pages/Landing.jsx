@@ -9,7 +9,7 @@ import refineImg from "../assets/refine.png";
 const partnerBadges = ["Oxford", "Stanford", "MIT", "ETH Zurich", "Sorbonne"];
 const metrics = [
   { value: "120+", label: "local modules" },
-  { value: "94%", label: "mapping accuracy" },
+  { value: "94%", label: "mapping Generated" },
   { value: "1M+", label: "model lines read" },
 ];
 
@@ -131,7 +131,7 @@ export default function Landing() {
           <div className="landing-flow-grid">
             <article className="landing-flow-card">
               <span>01</span>
-              <h3>Upload Artifacts</h3>
+              <h3>Upcoming Upload Artifacts</h3>
               <p>
                 Bring course files and outcome statements. Our parser builds semantic context for
                 each outcome automatically.
@@ -163,7 +163,7 @@ export default function Landing() {
           </div>
         </section>
       </main>
-
+        <hr style={{ margin: "40px 0", borderColor: "var(--border)" }} />
       <footer className="landing-footer">
         <div className="landing-branding">
           <img className="landing-logo" src={brandLogo} alt="MatrixHub logo" />

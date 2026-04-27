@@ -2,32 +2,62 @@ import React, { useEffect, useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
 import DashboardLayout from "../components/DashboardLayout";
 import { useAuth } from "../context/AuthContext";
+import api from "../utils/api";
 
 export default function Profile() {
   const { user, updateUser } = useAuth();
   const [name, setName] = useState("");
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState("Faculty");
   const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = user || {};
-    setName(storedUser.name || "");
-    setRole(storedUser.role || "");
-    setEmail(storedUser.email || storedUser.institutional_email || "");
+    const syncProfile = async () => {
+      try {
+        const response = await api.get("/api/auth/me");
+        const currentUser = response.data.user || {};
+        setName(currentUser.name || user?.name || "");
+        setRole(currentUser.role || user?.role || "Faculty");
+        setEmail(currentUser.email || user?.email || "");
+      } catch (err) {
+        const storedUser = user || {};
+        setName(storedUser.name || "");
+        setRole(storedUser.role || "Faculty");
+        setEmail(storedUser.email || storedUser.institutional_email || "");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    syncProfile();
   }, [user]);
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
-    const storedUser = user || {};
-    const nextUser = {
-      ...storedUser,
-      name,
-      role,
-      email,
-    };
-    updateUser(nextUser);
-    toast.success("Profile updated.");
+
+    try {
+      await api.put("/api/auth/me", { name });
+      const storedUser = user || {};
+      const nextUser = {
+        ...storedUser,
+        name,
+        role,
+        email,
+      };
+      updateUser(nextUser);
+      toast.success("Profile updated.");
+    } catch (err) {
+      toast.error("Failed to update profile.");
+    }
   };
+
+  if (loading) {
+    return (
+      <DashboardLayout active="profile">
+        <div className="app-loading">Loading profile...</div>
+      </DashboardLayout>
+    );
+  }
 
   return (
     <DashboardLayout active="profile">
@@ -52,12 +82,12 @@ export default function Profile() {
 
           <div className="app-card">
             <div style={{ fontSize: 12, fontWeight: 950, marginBottom: 8 }}>Role</div>
-            <input className="form-control" value={role} onChange={(e) => setRole(e.target.value)} />
+            <input className="form-control" value={role} readOnly />
           </div>
 
           <div className="app-card" style={{ gridColumn: "span 2" }}>
             <div style={{ fontSize: 12, fontWeight: 950, marginBottom: 8 }}>Email</div>
-            <input className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input className="form-control" value={email} readOnly />
           </div>
 
           <div

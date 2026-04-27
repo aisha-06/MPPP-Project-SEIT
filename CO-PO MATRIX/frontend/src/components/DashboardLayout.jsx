@@ -3,6 +3,8 @@ import { NavLink } from "react-router-dom";
 import Header from "./Header";
 import brandLogo from "../assets/brand-logo.png";
 
+const SIDEBAR_WIDTH = 280;
+
 const navItems = [
   { key: "dashboard", label: "Home", to: "/dashboard", icon: "bi-grid-1x2-fill" },
   { key: "matrix", label: "Create Matrix", to: "/matrix-builder", icon: "bi-intersect" },
@@ -46,18 +48,22 @@ export default function DashboardLayout({ active, children }) {
       <aside
         className="app-sidebar"
         style={{
-          width: "280px",
+          width: isMobile ? `${SIDEBAR_WIDTH}px` : isSidebarOpen ? `${SIDEBAR_WIDTH}px` : "0px",
           height: "100vh",
           flexShrink: 0,
           display: "flex",
           flexDirection: "column",
           background: "var(--bg-sidebar)",
-          borderRight: "1px solid var(--border-color)",
-          position: isMobile ? "fixed" : "static",
-          left: isSidebarOpen ? 0 : "-280px",
+          borderRight: isMobile || isSidebarOpen ? "1px solid var(--border-color)" : "none",
+          position: isMobile ? "fixed" : "relative",
+          top: 0,
+          left: 0,
           zIndex: 1050,
-          transition: "left 0.3s ease",
-          boxShadow: isMobile && isSidebarOpen ? "10px 0 30px rgba(2,6,23,0.42)" : "none"
+          overflow: "hidden",
+          transform: isMobile ? `translateX(${isSidebarOpen ? "0" : `-${SIDEBAR_WIDTH}px`})` : "none",
+          transition: isMobile ? "transform 0.3s ease" : "width 0.3s ease, border-color 0.3s ease",
+          boxShadow: isMobile && isSidebarOpen ? "10px 0 30px rgba(2,6,23,0.42)" : "none",
+          pointerEvents: isMobile && !isSidebarOpen ? "none" : "auto"
         }}
       >
           {/* Branding + Toggle Section */}

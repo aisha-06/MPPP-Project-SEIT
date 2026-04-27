@@ -15,24 +15,19 @@ export default function MatrixBuilder() {
   const pos = useMemo(() => DEFAULT_PO_CODES, []);
   const [selectedCO, setSelectedCO] = useState(null);
   const [showMatrix, setShowMatrix] = useState(false);
+  const [skipGeneration, setSkipGeneration] = useState(false);
   const [matrixData, setMatrixData] = useState({ levels: [], details: [], model: null, confidence: 0 });
 
   const courseOutcomes = cos
     .map((text, index) => ({ id: `CO${index + 1}`, text: text.trim() }))
     .filter((co) => co.text !== "");
 
-  let currentUser = null;
-  try {
-    currentUser = JSON.parse(localStorage.getItem("user"));
-  } catch {
-    currentUser = null;
-  }
-
   const isCourseSelected =
     branch !== "" && semester !== "" && subject !== "" && cos.every((co) => co.trim() !== "");
 
   const clearGeneratedState = () => {
     setShowMatrix(false);
+    setSkipGeneration(false);
     setSelectedCO(null);
     setMatrixData({ levels: [], details: [], model: null, confidence: 0 });
   };
@@ -51,6 +46,7 @@ export default function MatrixBuilder() {
         );
         if (selectedMatrix.matrixData) {
           setMatrixData(selectedMatrix.matrixData);
+          setSkipGeneration(true);
           setShowMatrix(true);
         }
         localStorage.removeItem("selectedMatrix");
@@ -85,7 +81,10 @@ export default function MatrixBuilder() {
               type="button"
               className="auth-primary"
               disabled={!isCourseSelected}
-              onClick={() => setShowMatrix(true)}
+              onClick={() => {
+                setSkipGeneration(false);
+                setShowMatrix(true);
+              }}
               title={!isCourseSelected ? "Fill all details first" : "Generate Matrix"}
               style={{ height: 42, padding: "0 16px" }}
             >
@@ -194,7 +193,8 @@ export default function MatrixBuilder() {
                   subject={subject}
                   branch={branch}
                   semester={semester}
-                  currentUser={currentUser || { id: "local", name: "Faculty" }}
+                  initialMatrixData={matrixData}
+                  skipGeneration={skipGeneration}
                   onMatrixChange={setMatrixData}
                 />
               </div>

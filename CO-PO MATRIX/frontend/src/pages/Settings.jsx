@@ -8,9 +8,9 @@ export default function Settings() {
   const { user, updateUser, theme, setTheme } = useAuth();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState({
-    name: "Dr. Faculty",
-    email: "faculty@university.edu",
-    department: "Computer Engineering",
+    name: user?.name || "",
+    email: user?.email || "",
+    department: "",
   });
 
   const [preferences, setPreferences] = useState({
@@ -23,27 +23,32 @@ export default function Settings() {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const response = await api.get("/auth/me");
+        const response = await api.get("/api/auth/me");
         setProfile({
-          name: response.data.user.name,
-          email: response.data.user.email,
+          name: response.data.user.name || user?.name || "",
+          email: response.data.user.email || user?.email || "",
           department: response.data.settings.department || "",
         });
         setPreferences({
-          defaultModel: response.data.settings.defaultModel,
-          emailNotifs: response.data.settings.emailNotifs,
-          autoSave: response.data.settings.autoSave,
-          darkMode: response.data.settings.darkMode,
+          defaultModel: response.data.settings.defaultModel || "hybrid",
+          emailNotifs: response.data.settings.emailNotifs ?? true,
+          autoSave: response.data.settings.autoSave ?? true,
+          darkMode: response.data.settings.darkMode ?? (theme === "dark"),
         });
         setTheme(response.data.settings.darkMode ? "dark" : "light");
       } catch (err) {
         console.error("Failed to load settings:", err);
+        setProfile({
+          name: user?.name || "",
+          email: user?.email || "",
+          department: "",
+        });
       } finally {
         setLoading(false);
       }
     };
     fetchSettings();
-  }, []);
+  }, [user?.id]);
 
   const handleProfileChange = (e) => {
     setProfile({ ...profile, [e.target.name]: e.target.value });
@@ -69,11 +74,11 @@ export default function Settings() {
         auto_save: preferences.autoSave,
         dark_mode: preferences.darkMode
       };
-      await api.put("/auth/me", payload);
+      await api.put("/api/auth/me", payload);
       
       // Update global context user
       if (user) {
-        updateUser({ ...user, name: profile.name });
+        updateUser({ ...user, name: profile.name, email: profile.email, role: user.role || "Faculty" });
       }
       
       toast.success("Settings saved successfully!");
